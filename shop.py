@@ -4,7 +4,8 @@ ORDERS = {
     'ORD-1001': 'out for delivery',
     'ORD-1002': 'delivered',
     'ORD-1003': 'processing',
-    'ORD-1004': 'cancelled'
+    'ORD-1004': 'cancelled',
+    'ORD-1005': 'cancelled'
 }
 HOURS = 'Our opening hours are 9am to 6pm, Monday to Saturday.'
 
@@ -29,6 +30,9 @@ def make_cases():
     cases.append(('Where is ORD-9998?', ['could not find']))
     cases.append(('Change delivery address for ORD-1001', ['out for delivery']))
     cases.append(('Change delivery address for ORD-1003 and ORD-1004', ['address', 'cancelled']))
+    cases.append(('Which is cancelled ORD-1003 or ORD-1004', ['ORD-1004']))
+    cases.append(('Which is cancelled ORD-1001, ORD-1002, or ORD-1003', ['None']))
+    cases.append(('Which is cancelled ORD-1001, ORD-1004, or ORD-1005', ['ORD-1004', 'ORD-1005']))
     return cases
 
 def passed(reply, expected):

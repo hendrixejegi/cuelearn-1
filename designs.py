@@ -13,11 +13,17 @@ def classify(message):
         return 'delivery'
     if 'address' in text:
         return 'address'
+    if 'which' in text:
+        return 'which'
     return 'other'
 
 def draft(kind, oid, status):
     if kind == 'other':
         return HOURS
+    if kind == 'which':
+        if status == 'cancelled':
+            return 'The cancelled order is ' + oid + '.'
+        return 'None of the orders were cancelled.'
     if status == 'unknown':
         return 'We could not find order ' + oid + '.'
     if kind == 'refund':
