@@ -33,14 +33,27 @@ def draft(kind, oid, status):
     return 'Your order ' + oid + ' is ' + status + '.'
 
 def run_workflow(message):
+    observations = {}
+    ids = order_ids(message)
     kind = classify(message)
     steps = 1
-    oid, status = '', ''
-    if kind != 'other':
-        oid = order_ids(message)[0]
-        status = lookup_order(oid)
+    if kind == 'other':
+        return {'reply': draft(kind, '', ''), 'steps': steps + 1, 'tokens': CLASSIFY_TOKENS + DRAFT_TOKENS}
+
+    for oid in ids:
+        observations[oid] = lookup_order(oid)
         steps += 1
-    return {'reply': draft(kind, oid, status), 'steps': steps + 1, 'tokens': CLASSIFY_TOKENS + DRAFT_TOKENS}
+
+    if kind == 'which':
+        cancelled = [oid for oid in ids if observations[oid] == 'cancelled']
+        if cancelled:
+            reply = 'The cancelled order is ' + ', '.join(cancelled) + '.'
+        else:
+            reply = 'None of the orders were cancelled.'
+    else:
+        reply = ' '.join(draft(kind, oid, observations[oid]) for oid in ids)
+
+    return {'reply': reply, 'steps': steps + 1, 'tokens': CLASSIFY_TOKENS + (DRAFT_TOKENS * len(observations))}
 
 def agent_model(message, observations):
     kind = classify(message)
