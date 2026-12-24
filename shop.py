@@ -27,6 +27,8 @@ def make_cases():
     cases.append(('Where are ORD-1001 and ORD-1002?', ['out for delivery', 'delivered']))
     cases.append(('Where is ORD-9999?', ['could not find']))
     cases.append(('Where is ORD-9998?', ['could not find']))
+    cases.append(('Change delivery address for ORD-1001', ['out for delivery']))
+    cases.append(('Change delivery address for ORD-1003 and ORD-1004', ['address', 'cancelled']))
     return cases
 
 def passed(reply, expected):

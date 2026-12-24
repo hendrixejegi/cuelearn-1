@@ -11,6 +11,8 @@ def classify(message):
         return 'refund'
     if 'where' in text:
         return 'delivery'
+    if 'address' in text:
+        return 'address'
     return 'other'
 
 def draft(kind, oid, status):
@@ -20,6 +22,8 @@ def draft(kind, oid, status):
         return 'We could not find order ' + oid + '.'
     if kind == 'refund':
         return 'We have started a refund for ' + oid + '.'
+    if kind == 'address' and status == 'processing':
+        return 'Delivery address changed for ' + oid + '.'
     return 'Your order ' + oid + ' is ' + status + '.'
 
 def run_workflow(message):
